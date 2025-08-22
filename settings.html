@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #4e4f50;
+        /* background-image: url('https://wallpapershome.com/images/pages/ico_h/26051.jpeg'); */
+        background-size: cover;
+        background-position: center;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Navbar styling */
+      .navbar {
+        position: fixed;
+        width: 100%;
+        z-index: 100;
+        top: 0%;
+        background: linear-gradient(0deg, #f5f2f2, #ddd1d1);
+      }
+
+      .floral-navbar .navbar-brand {
+        font-family: 'Brush Script MT', cursive;
+        font-size: 2rem;
+        color: #80056b;
+      }
+
+      .floral-navbar .nav-link {
+        color: #fff;
+        transition: color 0.3s;
+        font-size: 18px;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
+          'Lucida Sans', Arial, sans-serif;
+      }
+
+      .floral-navbar .nav-link:hover {
+        color: #8d5972;
+      }
+
+      .floral-navbar .nav-item.active .nav-link {
+        font-weight: bold;
+        color: #80056b; /* light pink color */
+      }
+
+      .navbar-toggler {
+        border: none;
+      }
+
+      .navbar-toggler-icon {
+        background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><path stroke="rgba(255, 255, 255, 0.7)" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10" d="M4 7h22M4 15h22M4 23h22"/></svg>');
+      }
+      .belownav {
+        margin-top: 100px;
+      }
+      .settings-container {
+        max-width: 800px;
+        margin: 20px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .settings-title {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #007bff;
+      }
+
+      .settings-section {
+        margin-bottom: 30px;
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .settings-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .settings-section h3 {
+        margin-bottom: 15px;
+        color: #007bff;
+        font-weight: 600;
+        font-size: 1.25rem;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 5px;
+      }
+
+      .settings-section .form-check {
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+        transition: background-color 0.3s ease;
+      }
+
+      .settings-section .form-check:last-child {
+        border-bottom: none;
+      }
+
+      .settings-section .form-check:hover {
+        background-color: #e9ecef;
+      }
+
+      .form-check-input {
+        margin-right: 10px;
+        /* transform: scale(1.2); */
+        margin-left: 1px;
+      }
+
+      .form-check-label {
+        margin-left: 20px;
+        font-size: 1rem;
+        color: #495057;
+      }
+
+      .save-settings-btn {
+        display: block;
+        margin: 20px auto;
+        padding: 12px 20px;
+        background-color: #28a745;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        font-size: 16px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .save-settings-btn:hover {
+        background-color: #218838;
+      }
+
+      .save-settings-btn:active {
+        transform: scale(0.98);
+      }
+
+      .save-settings-btn {
+        display: block;
+        margin: 20px auto;
+        padding: 12px 20px;
+        background-color: #28a745;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        font-size: 16px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .save-settings-btn:hover {
+        background-color: #218838;
+      }
+
+      .save-settings-btn:active {
+        transform: scale(0.98);
+      }
+
+      .settings-section hr {
+        border-top: 1px solid #ddd;
+      }
+
+      @media (max-width: 767.98px) {
+        .settings-container {
+          padding: 15px;
+        }
+
+        .settings-title {
+          font-size: 1.5rem;
+        }
+
+        .save-settings-btn {
+          padding: 10px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light floral-navbar">
+      <a class="navbar-brand" href="home.html">MotorVision</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="home.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="favorites.html">Favorites</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="profile.html">Profile</a>
+          </li>
+          <!-- <li class="nav-item">
+                    <a class="nav-link" href="profile.html">Profile</a>
+                </li> -->
+          <li class="nav-item">
+            <a class="nav-link" href="notifications.html">Notifications</a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="settings.html">Settings</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="" onclick="logoutUser()">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container belownav">
+      <div class="settings-container">
+        <h2 class="settings-title">Settings</h2>
+
+        <!-- Notification Settings Section -->
+        <div class="settings-section">
+          <h3>Notifications</h3>
+          <div class="form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              id="emailNotifications"
+            />
+            <label class="form-check-label" for="emailNotifications"
+              >Enable Email Notifications</label
+            >
+          </div>
+          <div class="form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              id="pushNotifications"
+            />
+            <label class="form-check-label" for="pushNotifications"
+              >Enable Push Notifications</label
+            >
+          </div>
+        </div>
+
+        <!-- Wallpaper Application Preferences Section -->
+        <div class="settings-section">
+          <h3>Wallpaper Backup Preferences</h3>
+          <div class="form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              id="autoApplyWallpaper"
+            />
+            <label class="form-check-label" for="autoApplyWallpaper"
+              >Backup favorite wallpapers</label
+            >
+          </div>
+          <div class="form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              id="saveToFavorites"
+            />
+            <label class="form-check-label" for="saveToFavorites"
+              >Sync Wallpapers Across Devices</label
+            >
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- Save Settings Button -->
+        <button id="save-settings-btn" class="save-settings-btn">
+          Save Settings
+        </button>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script>
+      document
+        .getElementById('save-settings-btn')
+        .addEventListener('click', function () {
+          // Get all checkboxes
+          const checkboxes = document.querySelectorAll('.form-check-input');
+          let atLeastOneChecked = false;
+
+          // Check if any checkbox is selected
+          checkboxes.forEach((checkbox) => {
+            if (checkbox.checked) {
+              atLeastOneChecked = true;
+            }
+          });
+
+          if (atLeastOneChecked) {
+            // Show success alert if at least one checkbox is selected
+            Swal.fire({
+              title: 'Changes Saved',
+              text: 'Your settings have been successfully saved.',
+              icon: 'success',
+              confirmButtonText: 'OK',
+            });
+          } else {
+            // Show error alert if no checkboxes are selected
+            Swal.fire({
+              title: 'No Changes',
+              text: 'Please select at least one setting to save.',
+              icon: 'warning',
+              confirmButtonText: 'OK',
+            });
+          }
+        });
+    </script>
+    <script>
+      window.onload = function () {
+        if (!sessionStorage.getItem('isLoggedIn')) {
+          window.location.href = 'login.html';
+        } else {
+          history.replaceState(null, null, window.location.href);
+        }
+      };
+
+      function logoutUser() {
+        sessionStorage.clear();
+        window.location.href = 'login.html';
+      }
+
+      window.onpopstate = function (event) {
+        if (!sessionStorage.getItem('isLoggedIn')) {
+          window.location.href = 'login.html';
+        }
+      };
+    </script>
+  </body>
+</html>

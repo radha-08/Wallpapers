@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Profile</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+
+    <!-- Favicon -->
+    <!-- <link href="images/icon2.png" rel="icon" /> -->
+
+    <!-- Google Web Fonts -->
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Quicksand:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+      integrity="sha512-jnSuA4Ss2PkkikSOLtYs8BlYIeeIK1h99ty4YfvRPAlzr377vr3CXDb7sb7eEEBYjDtcYj+AjBH3FLv5uSJuXg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"
+      integrity="sha512-7Pi/otdlbbCR+LnW+F7PwFcSDJOuUJB3OxtEHbg4vSMvzvJjde4Po1v4BR9Gdc9aXNUNFVUY+SK51wWT8WF0Gg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> -->
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"> -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+
+    <!-- Template Stylesheet -->
+    <link href="style.css" rel="stylesheet" />
+
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: 'Open Sans', sans-serif;
+        /* background-color: #f7f9fc; */
+      }
+      body {
+        background: linear-gradient(360deg, #292323, #8d4747);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+      }
+      .navbar {
+        position: fixed;
+        width: 100%;
+        z-index: 100;
+        top: 0%;
+        background: linear-gradient(0deg, #f5f2f2, #ddd1d1);
+      }
+      .floral-navbar .navbar-brand {
+        font-family: 'Brush Script MT', cursive;
+        font-size: 2rem;
+        color: #80056b;
+      }
+      .floral-navbar .nav-link {
+        color: #fff;
+        transition: color 0.3s;
+        font-size: 18px;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
+          'Lucida Sans', Arial, sans-serif;
+      }
+      .floral-navbar .nav-link:hover {
+        color: #8d5972;
+      }
+      .floral-navbar .nav-item.active .nav-link {
+        font-weight: bold;
+        color: #80056b; /* light pink color */
+      }
+      .navbar-toggler {
+        border: none;
+      }
+      .navbar-toggler-icon {
+        background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><path stroke="rgba(255, 255, 255, 0.7)" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10" d="M4 7h22M4 15h22M4 23h22"/></svg>');
+      }
+      .belownav {
+        padding-top: 80px;
+      }
+
+      .profile-container {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        max-width: 500px;
+        margin: auto;
+        margin-top: 20px;
+      }
+
+      .profile-header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .profile-pic {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #007bff;
+        transition: transform 0.3s ease;
+      }
+
+      .profile-pic.update {
+        transform: scale(1.1);
+      }
+
+      .upload-btn {
+        background-color: #007bff;
+        color: #ffffff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: block;
+        margin: 10px auto;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+      }
+
+      .upload-btn:hover {
+        background-color: #0056b3;
+      }
+
+      .upload-btn:active {
+        transform: scale(0.98);
+      }
+
+      .profile-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        font-weight: 600;
+        color: #333;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: #007bff;
+        outline: none;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        height: 100px;
+      }
+
+      .save-btn {
+        background-color: #28a745;
+        color: #ffffff;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        font-size: 16px;
+      }
+
+      .save-btn:hover {
+        background-color: #218838;
+      }
+
+      .save-btn:active {
+        transform: scale(0.98);
+      }
+
+      .error {
+        color: #dc3545;
+        font-size: 0.875em;
+      }
+      /* 
+    @media (max-width: 767.98px) {
+        .navbar-brand {
+            font-size: 1.5rem;
+        }
+        
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+        }
+
+        .upload-btn {
+            padding: 8px 16px;
+        }
+
+        .save-btn {
+            padding: 10px 16px;
+        }
+    }
+    .navbar-brand {
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 767.98px) {
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+        } */
+
+      .container2 {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .container2-h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #007bff;
+      }
+
+      .container2-ul {
+        list-style-type: none;
+        padding: 0;
+      }
+      .usage-history-item {
+        background: #e9ecef;
+        margin: 10px 0;
+        padding: 15px;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        font-size: 16px;
+      }
+
+      .usage-history-item:nth-child(odd) {
+        background: #f8f9fa;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light floral-navbar">
+      <a class="navbar-brand" href="home.html">MotorVision</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="home.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="favorites.html">Favorites</a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="profile.html">Profile</a>
+          </li>
+          <!-- <li class="nav-item">
+                <a class="nav-link" href="profile.html">Profile</a>
+            </li> -->
+          <li class="nav-item">
+            <a class="nav-link" href="notifications.html">Notifications</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="settings.html">Settings</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="" onclick="logoutUser()">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <div class="container belownav">
+      <div class="row">
+        <div class="col-lg-6 col-md-12">
+          <div class="profile-container">
+            <div class="profile-header">
+              <img
+                src="https://img.freepik.com/premium-photo/indian-man-smiles-pink-background_862994-539155.jpg?size=626&ext=jpg"
+                alt="Profile Picture"
+                class="profile-pic"
+                id="profilePic"
+              />
+              <button
+                class="upload-btn"
+                onclick="document.getElementById('fileInput').click();"
+              >
+                Upload Photo
+              </button>
+              <input
+                type="file"
+                id="fileInput"
+                style="display: none"
+                accept="image/*"
+              />
+            </div>
+            <form id="profileForm" class="profile-form">
+              <div class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  placeholder="Enter your name"
+                  required
+                />
+                <span class="error" id="fullNameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email:</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Enter your email"
+                  required
+                />
+                <span class="error" id="emailError"></span>
+              </div>
+              <!-- <div class="form-group">
+                        <label for="bio">Bio:</label>
+                        <textarea id="bio" name="bio" placeholder="Tell us about yourself" required></textarea>
+                        <span class="error" id="bioError"></span>
+                    </div> -->
+              <button type="submit" class="save-btn">Save Changes</button>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-12">
+          <div class="container2">
+            <h2 class="container2-h2">Wallpaper Usage History</h2>
+            <ul class="container2-ul" id="usageHistoryList"></ul>
+            <button
+              id="clearHistoryBtn"
+              class="btn btn-danger d-block mx-auto mt-3"
+            >
+              Clear Wallpaper History
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Track original settings
+      const initialSettings = {
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+      };
+
+      function checkChanges() {
+        const currentSettings = {
+          fullName: document.getElementById('fullName').value.trim(),
+          email: document.getElementById('email').value.trim(),
+        };
+
+        return Object.keys(initialSettings).some(
+          (key) => initialSettings[key] !== currentSettings[key]
+        );
+      }
+
+      // Handle profile picture upload
+      document
+        .getElementById('fileInput')
+        .addEventListener('change', function () {
+          const file = this.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              const profilePic = document.getElementById('profilePic');
+              profilePic.classList.add('update');
+              profilePic.src = e.target.result;
+              setTimeout(() => profilePic.classList.remove('update'), 300);
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+
+      // Handle form validation and submission
+      document
+        .getElementById('profileForm')
+        .addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          if (!checkChanges()) {
+            // Show SweetAlert2 message if no changes were made
+            Swal.fire({
+              title: 'No Changes Detected',
+              text: 'Please make at least one change before saving.',
+              icon: 'info',
+              confirmButtonText: 'OK',
+            });
+            return;
+          }
+
+          let isValid = true;
+
+          // Clear previous errors
+          document.getElementById('fullNameError').textContent = '';
+          document.getElementById('emailError').textContent = '';
+
+          // Validate Full Name
+          const fullName = document.getElementById('fullName').value.trim();
+          const namePattern = /^[A-Za-z\s]+$/; // Regex for letters and spaces
+          if (fullName === '') {
+            document.getElementById('fullNameError').textContent =
+              'Full Name is required.';
+            isValid = false;
+          } else if (!namePattern.test(fullName)) {
+            document.getElementById('fullNameError').textContent =
+              'Full Name can only contain letters and spaces.';
+            isValid = false;
+          }
+
+          // Validate Email
+          const email = document.getElementById('email').value.trim();
+          if (!email.match(/^[A-Za-z0-9._%+-]+@[A-Za-z-]+\.[A-Za-z]{2,}$/)) {
+            document.getElementById('emailError').textContent =
+              'Invalid email address.';
+            isValid = false;
+          }
+
+          if (isValid) {
+            // Use SweetAlert2 for success message
+            Swal.fire({
+              title: 'Profile Saved',
+              text: 'Your profile has been successfully updated.',
+              icon: 'success',
+              confirmButtonText: 'OK',
+            }).then((result) => {
+              if (result.isConfirmed) {
+                // Optionally handle form submission here or redirect
+                // e.g., this.submit(); or use AJAX to submit form data
+              }
+            });
+          }
+        });
+
+      // Handle wallpaper usage history
+      document.addEventListener('DOMContentLoaded', function () {
+        const usageHistoryList = document.getElementById('usageHistoryList');
+        const usageHistory =
+          JSON.parse(localStorage.getItem('wallpaperUsageHistory')) || [];
+
+        if (usageHistory.length === 0) {
+          const noWallpaperItem = document.createElement('li');
+          noWallpaperItem.textContent = 'No wallpapers added yet';
+          noWallpaperItem.classList.add('usage-history-item');
+          usageHistoryList.appendChild(noWallpaperItem);
+        } else {
+          usageHistory.forEach((entry) => {
+            const listItem = document.createElement('li');
+            listItem.textContent = `Wallpaper: ${entry.title}, Set on: ${entry.date}`;
+            listItem.classList.add('usage-history-item');
+            usageHistoryList.appendChild(listItem);
+          });
+        }
+      });
+
+      document
+        .getElementById('clearHistoryBtn')
+        .addEventListener('click', function () {
+          localStorage.removeItem('wallpaperUsageHistory');
+          alert('Wallpaper usage history cleared.');
+          document.getElementById('usageHistoryList').innerHTML = '';
+          // Show "No wallpapers added yet" message again after clearing
+          const noWallpaperItem = document.createElement('li');
+          noWallpaperItem.textContent = 'No wallpapers added yet';
+          noWallpaperItem.classList.add('usage-history-item');
+          document
+            .getElementById('usageHistoryList')
+            .appendChild(noWallpaperItem);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+      window.onload = function () {
+        if (!sessionStorage.getItem('isLoggedIn')) {
+          window.location.href = 'login.html';
+        } else {
+          history.replaceState(null, null, window.location.href);
+        }
+      };
+
+      function logoutUser() {
+        sessionStorage.clear();
+        window.location.href = 'login.html';
+      }
+
+      window.onpopstate = function (event) {
+        if (!sessionStorage.getItem('isLoggedIn')) {
+          window.location.href = 'login.html';
+        }
+      };
+    </script>
+  </body>
+</html>

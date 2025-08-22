@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: 'Open Sans', sans-serif;
+        background: linear-gradient(360deg, #292323, #8d4747);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+      }
+
+      .navbar {
+        position: fixed;
+        width: 100%;
+        z-index: 100;
+        top: 0;
+        background: linear-gradient(0deg, #f5f2f2, #ddd1d1);
+      }
+
+      .floral-navbar .navbar-brand {
+        font-family: 'Brush Script MT', cursive;
+        font-size: 2rem;
+        color: #80056b;
+      }
+
+      .floral-navbar .nav-link {
+        color: #fff;
+        transition: color 0.3s;
+        font-size: 18px;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
+          'Lucida Sans', Arial, sans-serif;
+      }
+
+      .floral-navbar .nav-link:hover {
+        color: #8d5972;
+      }
+
+      .floral-navbar .nav-item.active .nav-link {
+        font-weight: bold;
+        color: #80056b; /* light pink color */
+      }
+
+      .navbar-toggler {
+        border: none;
+      }
+
+      .navbar-toggler-icon {
+        background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><path stroke="rgba(255, 255, 255, 0.7)" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10" d="M4 7h22M4 15h22M4 23h22"/></svg>');
+      }
+
+      .container {
+        padding-top: 80px;
+      }
+
+      .card-header {
+        font-size: 1.25rem;
+        font-weight: bold;
+      }
+
+      .card-body {
+        font-size: 1rem;
+      }
+
+      .card {
+        border-radius: 0.75rem;
+        transition: transform 0.3s ease-in-out;
+        margin-bottom: 20px;
+      }
+
+      .card:hover {
+        transform: scale(1.02);
+      }
+
+      .card-title {
+        font-size: 1.1rem;
+        font-weight: bold;
+      }
+
+      .card-text {
+        color: #6c757d;
+      }
+
+      .badge {
+        font-size: 0.9rem;
+        border-radius: 0.25rem;
+      }
+
+      .notification {
+        position: fixed;
+        top: 105px;
+        right: 20px;
+        background-color: #f9f9f9;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 15px;
+        width: 300px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        transform: translateY(-20px);
+        animation: none;
+        transition: opacity 0.5s ease;
+      }
+
+      .notification.show {
+        opacity: 1;
+        transform: translateY(0);
+        animation: fadeInOut 6s ease forwards;
+      }
+
+      @keyframes fadeInOut {
+        0% {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        20% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+      }
+
+      .notification p {
+        margin: 0;
+      }
+
+      .notification-close {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 20px;
+        cursor: pointer;
+        color: #888;
+      }
+
+      .notification-close:hover {
+        color: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light floral-navbar">
+      <a class="navbar-brand" href="home.html">MotorVision</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="home.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="favorites.html">Favorites</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="profile.html">Profile</a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="notifications.html">Notifications</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="settings.html">Settings</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="" onclick="logoutUser()">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container mt-5">
+      <h1 class="text-center mb-4" style="color: white">Notifications</h1>
+      <div class="row">
+        <!-- New Wallpapers Section -->
+        <div class="col-md-4">
+          <div class="card border-primary">
+            <div class="card-header bg-primary text-white">
+              <i class="fas fa-image"></i> New Wallpapers
+            </div>
+            <div class="card-body py-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="card-title">"Luxury Cars Collection"</h5>
+                  <p class="card-text pb-4">
+                    Explore our new luxury car wallpapers.
+                  </p>
+                </div>
+                <span class="badge badge-primary">New</span>
+              </div>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3"
+              >
+                <div>
+                  <h5 class="card-title ">"Classic Cars Unveiled"</h5>
+                  <p class="card-text">
+                    Check out the latest additions to our classic cars
+                    collection.
+                  </p>
+                </div>
+                <span class="badge badge-primary">New</span>
+              </div>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3"
+              >
+                <div>
+                  <h5 class="card-title">"Sports Cars Update"</h5>
+                  <p class="card-text pb-2">
+                    New sports car wallpapers added .
+                  </p>
+                </div>
+                <span class="badge badge-primary">New</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Special Collections Section -->
+        <div class="col-md-4">
+          <div class="card border-success">
+            <div class="card-header bg-success text-white py-3">
+              <i class="fas fa-star"></i> Special Collections
+            </div>
+            <div class="card-body ">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="card-title py-4">"Limited Edition Wallpapers"</h5>
+                  <p class="card-text">
+                    Discover our limited edition car wallpapers.
+                  </p>
+                </div>
+                <span class="badge badge-success">Special</span>
+              </div>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3"
+              >
+              
+                <div>
+                  <h5 class="card-title">"Seasonal Car Themes"</h5>
+                  <p class="card-text">
+                    Seasonal themes for your car wallpaper collection.
+                  </p>
+                </div>
+                <span class="badge badge-success">Special</span>
+              </div>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3"
+              >
+                <div>
+                  <!-- <h5 class="card-title">"Exclusive Artist Editions"</h5> -->
+                  <p class="card-text">
+                    <!-- Artist editions of car wallpapers for exclus ive access. -->
+                  </p>
+                </div>
+                <span class="badge badge-success">Special</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- User Activities Section -->
+        <div class="col-md-4">
+          <div class="card border-info">
+            <div class="card-header bg-info text-white">
+              <i class="fas fa-user"></i> User Activities
+            </div>
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="card-title">"New Wallpaper Set"</h5>
+                  <p class="card-text">
+                    You have set a new wallpaper on your profile.
+                  </p>
+                </div>
+                <span class="badge badge-info">Activity</span>
+              </div>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3"
+              >
+                <div>
+                  <h5 class="card-title">"Favorite Updated"</h5>
+                  <p class="card-text">
+                    You added a new wallpaper to your favorites.
+                  </p>
+                </div>
+                <span class="badge badge-info">Activity</span>
+              </div>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3"
+              >
+                <div>
+                  <h5 class="card-title">"Profile Updated"</h5>
+                  <p class="card-text">
+                    Your profile information has been updated.
+                  </p>
+                </div>
+                <span class="badge badge-info">Activity</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification container -->
+    <div id="notifications-container"></div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- Custom JS for Notifications -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const notificationsContainer = document.getElementById(
+          'notifications-container'
+        );
+
+        const notifications = [
+          'New Wallpapers: Luxury Car Collection',
+          'Special Collections: Limited Edition Wallpapers have arrived',
+          'Tip: You can check your Wallpaper history in profile',
+          'User Activities: New Wallpaper Set',
+          'User Activities: Profile updated',
+        ];
+
+        let currentNotificationIndex = 0;
+        let isProcessing = false;
+
+        function showNotification(message) {
+          const notification = document.createElement('div');
+          notification.className = 'notification';
+          notification.innerHTML = `
+            <span class="notification-close">&times;</span>
+            <p>${message}</p>
+          `;
+          notificationsContainer.appendChild(notification);
+
+          setTimeout(() => {
+            notification.classList.add('show');
+          }, 10);
+
+          notification
+            .querySelector('.notification-close')
+            .addEventListener('click', () => {
+              notification.classList.remove('show');
+              setTimeout(() => notification.remove(), 600);
+            });
+
+          setTimeout(() => {
+            notification.classList.remove('show');
+            setTimeout(() => notification.remove(), 600);
+          }, 5000);
+        }
+
+        function processQueue() {
+          if (
+            currentNotificationIndex < notifications.length &&
+            !isProcessing
+          ) {
+            isProcessing = true;
+            showNotification(notifications[currentNotificationIndex]);
+            currentNotificationIndex++;
+            setTimeout(() => {
+              isProcessing = false;
+              processQueue();
+            }, 6000);
+          }
+        }
+
+        processQueue();
+      });
+    </script>
+    <script>
+      window.onload = function () {
+        if (!sessionStorage.getItem('isLoggedIn')) {
+          window.location.href = 'login.html';
+        } else {
+          history.replaceState(null, null, window.location.href);
+        }
+      };
+
+      function logoutUser() {
+        sessionStorage.clear();
+        window.location.href = 'login.html';
+      }
+
+      window.onpopstate = function (event) {
+        if (!sessionStorage.getItem('isLoggedIn')) {
+          window.location.href = 'login.html';
+        }
+      };
+    </script>
+  </body>
+</html>

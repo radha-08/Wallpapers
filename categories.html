@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categories</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Your existing styles */
+      body,
+      html {
+        height: 100%;
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        /* background-image: linear-gradient(45deg, #f77979, #000000); */
+      }
+      body {
+        background: linear-gradient(360deg, #292323, #8d4747);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        /* background-position: center center; */
+      }
+      body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+
+        background: rgba(0, 0, 0, 0.5); /* Adjust the opacity as needed */
+        z-index: -1;
+      }
+      .background-image {
+        width: 100%;
+        height: 100vh; /* Viewport height */
+        object-fit: cover; /* Cover the container while maintaining aspect ratio */
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      .navbar {
+        position: fixed;
+        width: 100%;
+        z-index: 100;
+        top: 0%;
+        background: linear-gradient(0deg, #f5f2f2, #ddd1d1);
+      }
+      .floral-navbar .navbar-brand {
+        font-family: 'Brush Script MT', cursive;
+        font-size: 2rem;
+        color: #80056b;
+      }
+      .floral-navbar .nav-link {
+        color: #fff;
+        transition: color 0.3s;
+        font-size: 18px;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
+          'Lucida Sans', Arial, sans-serif;
+      }
+      .floral-navbar .nav-link:hover {
+        color: #8d5972;
+      }
+      .floral-navbar .nav-item.active .nav-link {
+        font-weight: bold;
+        color: #80056b; /* light pink color */
+      }
+      .navbar-toggler {
+        border: none;
+      }
+      .navbar-toggler-icon {
+        background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><path stroke="rgba(255, 255, 255, 0.7)" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10" d="M4 7h22M4 15h22M4 23h22"/></svg>');
+      }
+      .belownav {
+        padding-top: 80px;
+      }
+      .fullscreen-bg {
+        background: url('https://cdn.pixabay.com/photo/2020/03/12/17/29/tiger-4925778_640.jpg')
+          no-repeat center center fixed;
+        background-size: cover;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .overlay {
+        background: rgba(0, 0, 0, 0.5);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .container {
+        color: rgb(0, 0, 0);
+        z-index: 2;
+        text-align: center;
+      }
+      h1 {
+        color: white;
+        font-size: 5rem;
+        margin-bottom: 20px;
+        font-family: cursive;
+      }
+      #floral {
+        color: #333; /* Darker color */
+        font-size: 2rem; /* Larger size */
+        font-family: 'Bebas Neue', sans-serif; /* More angular, strong font */
+        font-weight: 700; /* Bold */
+        text-transform: uppercase; /* Uppercase text for emphasis */
+        letter-spacing: 2px; /* Increased letter spacing */
+        background: linear-gradient(90deg, #ffffff, #a78f8f);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        /* text-fill-color: transparent; */
+      }
+      .btn-primary,
+      .btn-secondary {
+        margin: 5px;
+      }
+      .card {
+        margin-bottom: 20px;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        height: 450px;
+      }
+      .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+      .card-img-top {
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        height: 300px;
+        object-fit: cover;
+        transition: transform 0.3s;
+      }
+      .card:hover .card-img-top {
+        transform: scale(1.1);
+      }
+      .card {
+        position: relative;
+        margin-bottom: 20px;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-img-container {
+        position: relative;
+      }
+
+      .card-img-top {
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        height: 300px; /* Keeps the same height */
+        object-fit: cover;
+        transition: all 0.3s ease;
+      }
+
+      .card:hover .card-img-top {
+        transform: scale(1.1);
+      }
+
+      .card-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5); /* Dark overlay effect */
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .card:hover .card-overlay {
+        opacity: 1;
+      }
+
+      .card-title-overlay {
+        font-size: 1.5rem; /* Adjust as needed */
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .card-description-overlay {
+        font-size: 1rem; /* Adjust as needed */
+        margin-bottom: 20px;
+      }
+
+      .btn-view-more {
+        background-color: #ff6f61;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+      }
+
+      .btn-view-more:hover {
+        background-color: #ff3b2f;
+      }
+
+      .card-body {
+        padding: 20px;
+      }
+
+      .card-title {
+        font-size: 1.25rem; /* Keeps the same size */
+        font-weight: bold;
+      }
+
+      .card-text {
+        font-size: 0.9rem; /* Keeps the same size */
+        color: #555;
+      }
+
+      .search-bar {
+        margin-bottom: 20px;
+      }
+      .btn-primary {
+        background-color: #ff6f61;
+        border-color: #ff6f61;
+      }
+      .btn-primary:hover {
+        background-color: #ff3b2f;
+        border-color: #ff3b2f;
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 40px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .fadeInUp {
+        animation: fadeInUp 1s ease-out;
+      }
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 3rem;
+        }
+        p {
+          font-size: 1rem;
+        }
+        .text-center {
+          margin-top: 20px;
+        }
+      }
+      @media (max-width: 576px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        .navbar-brand {
+          font-size: 1.2em;
+        }
+      }
+      .maintitle {
+        text-transform: capitalize;
+        letter-spacing: 0.8px;
+        font-family: 'Roboto', sans-serif;
+        font-weight: 100;
+        /* font-size: clamp(3.4375rem, 3.25rem + 0.75vw, 4rem); */
+        background-color: #005baa;
+        background-image: linear-gradient(-160deg, #a6acac, #ffffff);
+        background-size: 100%;
+        background-repeat: repeat;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        -moz-background-clip: text;
+        -moz-text-fill-color: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light floral-navbar">
+      <a class="navbar-brand" href="home.html">MotorVision</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="home.html">Home</a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="favorites.html">Favorites</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="profile.html">Profile</a>
+          </li>
+          <!-- <li class="nav-item">
+                    <a class="nav-link" href="profile.html">Profile</a>
+                </li> -->
+          <li class="nav-item">
+            <a class="nav-link" href="notifications.html">Notifications</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="settings.html">Settings</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="" onclick="logoutUser()">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <!-- <div class="fullscreen-bg">
+        <div class="overlay">
+            <div class="container text-center">
+                <h1>Categories</h1>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="container fadeInUp mt-5 belownav">
+      <h5 class="text-center mb-4" id="floral">HD Car Wallpapers</h5>
+
+      <!-- Filter and Search Bar Row -->
+      <div class="row mb-4">
+        <!-- Filter Dropdown (4 columns) -->
+        <div class="col-md-2">
+          <div class="input-group search-bar">
+            <select id="filterSelect" class="form-control mt-1">
+              <option value="all">All Categories</option>
+              <option value="sports cars">Sports Cars</option>
+              <option value="classic cars">Classic Cars</option>
+              <option value="luxury cars">Luxury Cars</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Search Bar (8 columns) -->
+        <div class="col-md-10">
+          <div class="input-group search-bar">
+            <input
+              type="text"
+              class="form-control mt-1"
+              id="searchInput"
+              placeholder="Search for Wallpapers"
+            />
+            <div class="input-group-append">
+              <button
+                class="btn btn-primary"
+                type="button"
+                onclick="searchWallpapers()"
+              >
+                Search
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wallpaper List -->
+      <div class="row" id="wallpaper-list">
+        <!-- Cards will be injected here by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Modal for Image Preview -->
+    <div
+      class="modal fade"
+      id="imageModal"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="imageModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="imageModalLabel">Image Preview</h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body text-center">
+            <img id="modalImage" src="" class="img-fluid" alt="Preview" />
+            <select id="wallpaperOptions" class="form-control mt-2">
+              <option value="" disabled selected>Select Wallpaper For</option>
+              <option value="home">Home Screen</option>
+              <option value="lock">Lock Screen</option>
+              <option value="both">Both</option>
+            </select>
+
+            <input type="hidden" id="wallpaperTitle" value="" />
+            <button
+              type="button"
+              class="btn btn-secondary btn-icon"
+              onclick="applyWallpaper()"
+            >
+              <i class="fas fa-image"></i> Apply
+            </button>
+          </div>
+          <div class="modal-footer">
+            <a
+              id="downloadButton"
+              href="#"
+              download
+              class="btn btn-primary btn-icon"
+              ><i class="fas fa-download"></i
+            ></a>
+            <!-- <button type="button" class="btn btn-secondary btn-icon" onclick="applyWallpaper()"><i class="fas fa-image"></i> Apply</button> -->
+            <button
+              type="button"
+              class="btn btn-success btn-icon"
+              onclick="addToFavorites()"
+            >
+              <i class="fas fa-heart"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const wallpapers = [
+        {
+          title: 'Ferrari 488',
+          image: 'images2/1.jpg',
+          description:
+            'Sleek and powerful Ferrari 488 with aerodynamic design.',
+          maintitle:
+            'Sports Cars <img src="https://cdn.pixabay.com/animation/2022/10/27/12/59/12-59-10-594_512.gif" style="width:15px">',
+          maintitle2: 'Sports Cars',
+        },
+        {
+          title: 'Lamborghini Huracan',
+          image: 'images2/2.jpg',
+          description:
+            'The Lamborghini Huracan, a masterpiece of speed and style.',
+          maintitle: '<br>',
+          maintitle2: 'Sports Cars',
+        },
+        {
+          title: 'Porsche 911',
+          image: 'images2/3.jpg',
+          description:
+            'Iconic Porsche 911 with a blend of luxury and performance.',
+          maintitle: '<br>',
+          maintitle2: 'Sports Cars',
+        },
+        {
+          title: 'McLaren P1',
+          image: 'images2/4.jpg',
+          description:
+            'High-performance McLaren P1, redefining supercar standards.',
+          maintitle: '<br>',
+          maintitle2: 'Sports Cars',
+        },
+        {
+          title: 'Ford Mustang',
+          image: 'images2/5.jpg',
+          description:
+            'Classic Ford Mustang with a timeless muscle car appeal.',
+          maintitle:
+            'Classic Cars'
+          // maintitle2: 'Classic Cars',
+        },
+        {
+          title: 'Chevrolet Camaro',
+          image: 'images2/6.jpg',
+          description: 'Legendary Chevrolet Camaro, embodying American muscle.',
+          maintitle: '<br>',
+          maintitle2: 'Classic Cars',
+        },
+        {
+          title: 'Dodge Charger',
+          image: 'images2/7.jpg',
+          description: 'Bold and aggressive with a powerful V8 engine.',
+          maintitle: '<br>',
+          maintitle2: 'Classic Cars',
+        },
+        {
+          title: 'Pontiac GTO',
+          image: 'images2/8.webp',
+          description: 'The Pontiac GTO, a pioneer of the muscle car era.',
+          maintitle: '<br>',
+          maintitle2: 'Classic Cars',
+        },
+        {
+          title: 'Rolls-Royce Phantom',
+          image: 'images2/9.jpg',
+          description: 'Opulent Rolls-Royce Phantom, the epitome of luxury.',
+          maintitle:
+            'Luxury Cars <img src="https://cdn.pixabay.com/animation/2022/10/27/12/59/12-59-10-594_512.gif" style="width:15px">',
+          maintitle2: 'Luxury Cars',
+        },
+        {
+          title: 'Bentley Continental',
+          image: 'images2/10.jpg',
+          description:
+            'Bentley Continental, a perfect blend of power and grace.',
+          maintitle: '<br>',
+          maintitle2: 'Luxury Cars',
+        },
+        {
+          title: 'Mercedes S-Class',
+          image: 'images2/11.jpg',
+          description:
+            'The luxurious Mercedes-Benz with cutting-edge technology.',
+          maintitle: '<br>',
+          maintitle2: 'Luxury Cars',
+        },
+        {
+          title: 'BMW 7 Series',
+          image: 'images2/12.jpg',
+          description: 'BMW 7, combining performance with supreme comfort.',
+          maintitle: '<br>',
+          maintitle2: 'Luxury Cars',
+        },
+      ];
+
+     
+      document.addEventListener('DOMContentLoaded', function () {
+        displayWallpapers(wallpapers);
+        document
+          .getElementById('filterSelect')
+          .addEventListener('change', filterWallpapers);
+        document
+          .getElementById('searchInput')
+          .addEventListener('input', searchWallpapers);
+      });
+
+      function showModal(imageSrc, title, link) {
+        const modalImage = document.getElementById('modalImage');
+        const downloadButton = document.getElementById('downloadButton');
+        const titleInput = document.getElementById('wallpaperTitle');
+
+        modalImage.src = imageSrc;
+        downloadButton.href = imageSrc; // Set the href for download
+        titleInput.value = title; // Set the title in a hidden input
+
+        $('#imageModal').modal('show');
+      }
+
+      document.body.style.backgroundPosition = 'center center';
+
+      function applyWallpaper() {
+        const imageSrc = document.getElementById('modalImage').src;
+        const option = document.getElementById('wallpaperOptions').value;
+        const title = document.getElementById('wallpaperTitle').value;
+        const timestamp = new Date().toLocaleString();
+
+        switch (option) {
+          case 'home':
+            alert(`Home screen wallpaper set to: ${title}`);
+            break;
+          case 'lock':
+            alert(`Lock screen wallpaper set to: ${title}`);
+            break;
+          case 'both':
+            alert(`Home and lock screen wallpapers set to: ${title}`);
+            break;
+          default:
+            alert(`'Please select an option to apply the wallpaper.'`);
+        }
+
+        // function applyWallpaper() {
+        // const imageSrc = document.getElementById('modalImage').src;
+        // const option = document.getElementById('wallpaperOptions').value;
+        // const title = document.getElementById('wallpaperTitle').value;
+        // const timestamp = new Date().toLocaleString();
+
+        // switch(option) {
+        //     case 'home':
+        //         document.body.style.backgroundImage = `url('${imageSrc}')`;
+        //         document.body.style.backgroundSize = 'cover';
+        //         document.body.style.backgroundPosition = 'center center';
+        //         document.body.style.backgroundRepeat = 'no-repeat';
+        //         alert(`Home screen wallpaper set to: ${title}. The background has been updated.`);
+        //         break;
+        //     case 'lock':
+        //         document.body.style.backgroundImage = `url('${imageSrc}')`;
+        //         document.body.style.backgroundSize = 'cover';
+        //         document.body.style.backgroundPosition = 'center center';
+        //         document.body.style.backgroundRepeat = 'no-repeat';
+        //         alert(`Lock screen wallpaper set to: ${title}. The background has been updated.`);
+        //         break;
+        //     case 'both':
+        //         document.body.style.backgroundImage = `url('${imageSrc}')`;
+        //         document.body.style.backgroundSize = 'cover';
+        //         document.body.style.backgroundPosition = 'center center';
+        //         document.body.style.backgroundRepeat = 'no-repeat';
+        //         alert(`Home and lock screen wallpapers set to: ${title}. The background has been updated.`);
+        //         break;
+        //     default:
+        //         alert('Please select an option to apply the wallpaper.');
+        // }
+
+        // Store the wallpaper usage history
+        let usageHistory =
+          JSON.parse(localStorage.getItem('wallpaperUsageHistory')) || [];
+        usageHistory.push({ title: title, date: timestamp });
+        localStorage.setItem(
+          'wallpaperUsageHistory',
+          JSON.stringify(usageHistory)
+        );
+      }
+
+      function addToFavorites() {
+        const modalImageSrc = document.getElementById('modalImage').src;
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        if (!favorites.includes(modalImageSrc)) {
+          favorites.push(modalImageSrc);
+          localStorage.setItem('favorites', JSON.stringify(favorites));
+          alert('Image added to favorites.');
+        } else {
+          alert('Image already in favorites.');
+        }
+      }
+
+      function displayWallpapers(wallpapersToDisplay) {
+        const wallpaperList = document.getElementById('wallpaper-list');
+        wallpaperList.innerHTML = '';
+        wallpapersToDisplay.forEach((wallpaper) => {
+          const card = document.createElement('div');
+          card.className = 'col-md-4 col-lg-3 mb-4';
+          card.innerHTML = `
+            <h2 class="maintitle">${wallpaper.maintitle}</h2>
+            <div class="card">
+                <img src="${wallpaper.image}" class="card-img-top" alt="${wallpaper.title}" onclick="showModal('${wallpaper.image}', '${wallpaper.title}', '${wallpaper.link}')">
+                <div class="card-body">
+                    <h5 class="card-title">${wallpaper.title}</h5>
+                    <p class="card-text">${wallpaper.description}</p>
+                </div>
+            </div>
+        `;
+          wallpaperList.appendChild(card);
+        });
+      }
+
+      function filterWallpapers() {
+        const filter = document
+          .getElementById('filterSelect')
+          .value.toLowerCase();
+        let filteredWallpapers;
+
+        if (filter === 'all') {
+          filteredWallpapers = wallpapers;
+        } else {
+          filteredWallpapers = wallpapers.filter((wallpaper) =>
+            wallpaper.maintitle2.toLowerCase().includes(filter)
+          );
+        }
+
+        displayWallpapers(filteredWallpapers);
+      }
+
+      function searchWallpapers() {
+        const query = document
+          .getElementById('searchInput')
+          .value.toLowerCase();
+        const filteredWallpapers = wallpapers.filter(
+          (wallpaper) =>
+            wallpaper.title.toLowerCase().includes(query) ||
+            wallpaper.description.toLowerCase().includes(query)
+        );
+        displayWallpapers(filteredWallpapers);
+      }
+    </script>
+    <!-- jQuery and Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+      window.onload = function () {
+        if (!sessionStorage.getItem('isLoggedIn')) {
+          window.location.href = 'login.html';
+        } else {
+          history.replaceState(null, null, window.location.href);
+        }
+      };
+
+      function logoutUser() {
+        sessionStorage.clear();
+        window.location.href = 'login.html';
+      }
+
+      window.onpopstate = function (event) {
+        if (!sessionStorage.getItem('isLoggedIn')) {
+          window.location.href = 'login.html';
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home- MotorVision</title>
+
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/swiper/swiper-bundle.min.css"
+    />
+
+    <!-- GSAP TweenMax -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.20.6/TweenMax.min.js"></script>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
+      crossorigin="anonymous"
+    />
+
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet" />
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+
+    <!-- Font Awesome (optional, for icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+  <style>
+    /* Navbar styling */
+    .navbar {
+      position: fixed;
+      width: 100%;
+      z-index: 100;
+      top: 0%;
+      background: linear-gradient(0deg, #f5f2f2, #ddd1d1);
+    }
+
+    .floral-navbar .navbar-brand {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 2rem;
+      color: #80056b;
+    }
+
+    .floral-navbar .nav-link {
+      color: #fff;
+      transition: color 0.3s;
+      font-size: 18px;
+      font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
+        'Lucida Sans', Arial, sans-serif;
+    }
+
+    .floral-navbar .nav-link:hover {
+      color: #8d5972;
+    }
+
+    .floral-navbar .nav-item.active .nav-link {
+      font-weight: bold;
+      color: #80056b; /* light pink color */
+    }
+
+    .navbar-toggler {
+      border: none;
+    }
+
+    .navbar-toggler-icon {
+      background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><path stroke="rgba(255, 255, 255, 0.7)" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10" d="M4 7h22M4 15h22M4 23h22"/></svg>');
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Roboto:wght@300;400;500;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    main {
+      position: relative;
+      width: calc(min(90rem, 90%));
+      margin: 0 auto;
+      min-height: 100vh;
+      column-gap: 3rem;
+      padding-block: min(20vh, 3rem);
+    }
+
+    .bg {
+      position: fixed;
+      top: -4rem;
+      left: -12rem;
+      z-index: -1;
+      opacity: 0;
+    }
+
+    .bg2 {
+      position: fixed;
+      bottom: -2rem;
+      right: -3rem;
+      z-index: -1;
+      width: 9.375rem;
+      opacity: 0;
+    }
+
+    main > div span {
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 1rem;
+      color: #717171;
+    }
+
+    .MammalsTitle {
+      text-transform: capitalize;
+      letter-spacing: 0.8px;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.4375rem, 3.25rem + 0.75vw, 4rem);
+      background-color: #f77979;
+      background-image: linear-gradient(45deg, #f77979, #000000);
+      background-size: 100%;
+      background-repeat: repeat;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -moz-background-clip: text;
+      -moz-text-fill-color: transparent;
+    }
+
+    .Birdstitle {
+      text-transform: capitalize;
+      letter-spacing: 0.8px;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.4375rem, 3.25rem + 0.75vw, 4rem);
+      background-color: #00b445;
+      background-image: linear-gradient(45deg, #00b445, #000000);
+      background-size: 100%;
+      background-repeat: repeat;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -moz-background-clip: text;
+      -moz-text-fill-color: transparent;
+    }
+
+    .Aquatitle {
+      text-transform: capitalize;
+      letter-spacing: 0.8px;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.4375rem, 3.25rem + 0.75vw, 4rem);
+      background-color: #005baa;
+      background-image: linear-gradient(45deg, #005baa, #000000);
+      background-size: 100%;
+      background-repeat: repeat;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -moz-background-clip: text;
+      -moz-text-fill-color: transparent;
+    }
+
+    .Mhr {
+      display: block;
+      background: #f77979;
+      height: 0.25rem;
+      width: 6.25rem;
+      border: none;
+      margin: 1.125rem 0 1.875rem 0;
+    }
+
+    .Bhr {
+      display: block;
+      background: #00b445;
+      height: 0.25rem;
+      width: 6.25rem;
+      border: none;
+      margin: 1.125rem 0 1.875rem 0;
+    }
+
+    .Ahr {
+      display: block;
+      background: #005baa;
+      height: 0.25rem;
+      width: 6.25rem;
+      border: none;
+      margin: 1.125rem 0 1.875rem 0;
+    }
+
+    main > div p {
+      line-height: 1.6;
+    }
+
+    main a {
+      display: inline-block;
+      text-decoration: none;
+      text-transform: uppercase;
+      color: #717171;
+      font-weight: 500;
+      background: #fff;
+      border-radius: 3.125rem;
+      transition: 0.3s ease-in-out;
+    }
+
+    main > div > a {
+      border: 2px solid #c2c2c2;
+      margin-top: 2.188rem;
+      padding: 0.625rem 1.875rem;
+    }
+
+    main > div > a:hover {
+      border: 0.125rem solid #005baa;
+      color: #005baa;
+    }
+
+    .swiper {
+      width: 100%;
+      padding-top: 3.125rem;
+    }
+
+    .swiper-pagination-bullet,
+    .swiper-pagination-bullet-active {
+      background: #fff;
+    }
+
+    .swiper-pagination {
+      bottom: 1.25rem !important;
+    }
+
+    .swiper-slide {
+      width: 18.75rem;
+      height: 28.125rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      align-items: self-start;
+    }
+
+    .swiper-slide h2 {
+      color: #fff;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 400;
+      font-size: 1.4rem;
+      line-height: 1.4;
+      margin-bottom: 0.625rem;
+      padding: 0 0 0 1.563rem;
+      text-transform: uppercase;
+    }
+
+    .swiper-slide p {
+      color: #dadada;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 300;
+      padding: 0 1.563rem;
+      line-height: 1.6;
+      font-size: 0.75rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .swiper-slide a {
+      margin: 1.25rem 1.563rem 3.438rem 1.563rem;
+      padding: 0.438em 1.875rem;
+      font-size: 0.9rem;
+    }
+
+    .swiper-slide a:hover {
+      color: #005baa;
+    }
+
+    .swiper-slide div {
+      display: none;
+      opacity: 0;
+      padding-bottom: 0.625rem;
+    }
+
+    .swiper-slide-active div {
+      display: block;
+      opacity: 1;
+    }
+
+    .swiper-slide--one {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/1.jpg') no-repeat 50% 50% / cover;
+    }
+
+    .swiper-slide--two {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/2.jpg') no-repeat 50% 50% / cover;
+    }
+
+    .swiper-slide--three {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/3.jpg') no-repeat 50% 50% / cover;
+    }
+
+    .swiper-slide--four {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/4.jpg') no-repeat 50% 50% / cover;
+    }
+
+    .swiper-slide2--one {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/5.jpg') no-repeat 50% 50% / cover;
+    }
+
+    .swiper-slide2--two {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/6.jpg') no-repeat 50% 50% / cover;
+    }
+
+    .swiper-slide2--three {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/7.jpg') no-repeat 50% 50% / cover;
+    }
+
+    .swiper-slide2--four {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/8.webp') no-repeat 50% 50% / cover;
+    }
+
+    .swiper-slide3--one {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/9.jpg') no-repeat 50% 50% / cover;
+    }
+
+    .swiper-slide3--two {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/10.jpg') no-repeat 50% 50% / cover;
+    }
+
+    .swiper-slide3--three {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/11.jpg') no-repeat 50% 50% / cover;
+    }
+
+    .swiper-slide3--four {
+      background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+        url('images2/12.jpg') no-repeat 50% 50% / cover;
+    }
+
+    /* 
+.swiper-slide--five {
+  background: linear-gradient(to top, #0f2027, #203a4300, #2c536400),
+    url("https://images.unsplash.com/photo-1570481662006-a3a1374699e8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=765&q=80")
+      no-repeat 50% 50% / cover;
+} */
+
+    .swiper-3d .swiper-slide-shadow-left,
+    .swiper-3d .swiper-slide-shadow-right {
+      background-image: none;
+    }
+
+    @media screen and (min-width: 48rem) {
+      main {
+        display: flex;
+        align-items: center;
+      }
+      .bg,
+      .bg2 {
+        opacity: 0.1;
+      }
+    }
+
+    @media screen and (min-width: 93.75rem) {
+      .swiper {
+        width: 85%;
+      }
+    }
+    @media screen and (max-width: 767px) {
+      .Maindes {
+        font-size: 15px;
+      }
+    }
+  </style>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light floral-navbar">
+      <a class="navbar-brand" href="home.html">MotorVision</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="home.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="favorites.html">Favorites</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="profile.html">Profile</a>
+          </li>
+          <!-- <li class="nav-item">
+                  <a class="nav-link" href="profile.html">Profile</a>
+              </li> -->
+          <li class="nav-item">
+            <a class="nav-link" href="notifications.html">Notifications</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="settings.html">Settings</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="" onclick="logoutUser()">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <div>
+        <span>HD Car Wallpapers</span>
+        <h1 class="MammalsTitle">Sports Cars</h1>
+        <hr class="Mhr" />
+        <p class="Maindes">
+          Experience the thrill of high-speed sports cars with our collection.
+          From sleek Ferrari to the powerful McLaren, explore these automotive
+          masterpieces.
+        </p>
+        <a href="categories.html">More Sports Car Wallpapers</a>
+      </div>
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide swiper-slide--one">
+            <div>
+              <h2>Ferrari 488</h2>
+              <p>Sleek and powerful Ferrari 488 with aerodynamic design.</p>
+            </div>
+          </div>
+          <div class="swiper-slide swiper-slide--two">
+            <div>
+              <h2>Lamborghini Huracan</h2>
+              <p>The Lamborghini Huracan, a masterpiece of speed and style.</p>
+            </div>
+          </div>
+          <div class="swiper-slide swiper-slide--three">
+            <div>
+              <h2>Porsche 911</h2>
+              <p>Iconic Porsche 911 with a blend of luxury and performance.</p>
+            </div>
+          </div>
+          <div class="swiper-slide swiper-slide--four">
+            <div>
+              <h2>McLaren P1</h2>
+              <p>High-performance McLaren P1, redefining supercar standards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Add Pagination -->
+      <div class="swiper-pagination"></div>
+      <!-- <img src="https://cdn.pixabay.com/photo/2021/11/04/19/39/jellyfish-6769173_960_720.png" alt="" class="bg">
+  <img src="https://cdn.pixabay.com/photo/2012/04/13/13/57/scallop-32506_960_720.png" alt="" class="bg2"> -->
+    </main>
+
+    <main>
+      <div>
+        <span>HD Car Wallpapers</span>
+        <h1 class="Birdstitle">Classic Cars</h1>
+        <hr class="Bhr" />
+        <p class="Maindes">
+          Discover the timeless beauty of classic cars. From iconic Ford
+          Mustangs to the legendary Pontiac GTO, explore the golden age of
+          automotive design.
+        </p>
+        <a href="categories.html">More Classic Car Wallpapers</a>
+      </div>
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide swiper-slide2--one">
+            <div>
+              <h2>Ford Mustang</h2>
+              <p>Classic Ford Mustang with a timeless muscle car appeal.</p>
+            </div>
+          </div>
+          <div class="swiper-slide swiper-slide2--two">
+            <div>
+              <h2>Chevrolet Camaro</h2>
+              <p>Legendary Chevrolet Camaro, embodying American muscle.</p>
+            </div>
+          </div>
+          <div class="swiper-slide swiper-slide2--three">
+            <div>
+              <h2>Dodge Charger</h2>
+              <p>Bold and aggressive with a powerful V8 engine.</p>
+            </div>
+          </div>
+          <div class="swiper-slide swiper-slide2--four">
+            <div>
+              <h2>Pontiac GTO</h2>
+              <p>The Pontiac GTO, a pioneer of the muscle car era.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Add Pagination -->
+      <div class="swiper-pagination"></div>
+      <!-- <img src="https://cdn.pixabay.com/photo/2021/11/04/19/39/jellyfish-6769173_960_720.png" alt="" class="bg">
+  <img src="https://cdn.pixabay.com/photo/2012/04/13/13/57/scallop-32506_960_720.png" alt="" class="bg2"> -->
+    </main>
+
+    <main>
+      <div>
+        <span>HD Car Wallpapers</span>
+        <h1 class="Aquatitle">Luxury Cars</h1>
+        <hr class="Ahr" />
+        <p class="Maindes">
+          Indulge in the opulence of luxury cars. From the elegant Rolls-Royce
+          Phantom to the sophisticated Bentley Continental, explore the pinnacle
+          of automotive excellence.
+        </p>
+        <a href="categories.html">More Luxury Car Wallpapers</a>
+      </div>
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide swiper-slide3--one">
+            <div>
+              <h2>Rolls-Royce Phantom</h2>
+              <p>Opulent Rolls-Royce Phantom, the epitome of luxury.</p>
+            </div>
+          </div>
+          <div class="swiper-slide swiper-slide3--two">
+            <div>
+              <h2>Bentley Continental</h2>
+              <p>Bentley Continental, a perfect blend of power and grace.</p>
+            </div>
+          </div>
+          <div class="swiper-slide swiper-slide3--three">
+            <div>
+              <h2>Mercedes S-Class</h2>
+              <p>The luxurious Mercedes-Benz with cutting-edge technology.</p>
+            </div>
+          </div>
+          <div class="swiper-slide swiper-slide3--four">
+            <div>
+              <h2>BMW 7 Series</h2>
+              <p>BMW 7, combining performance with supreme comfort.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Add Pagination -->
+      <div class="swiper-pagination"></div>
+      <!-- <img src="https://cdn.pixabay.com/photo/2021/11/04/19/39/jellyfish-6769173_960_720.png" alt="" class="bg">
+  <img src="https://cdn.pixabay.com/photo/2012/04/13/13/57/scallop-32506_960_720.png" alt="" class="bg2"> -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-center text-lg-start mt-5">
+      <div class="container p-4">
+        <div class="row">
+          <div class="col-lg-4 col-md-12 mb-4">
+            <h5 class="text-uppercase">About MotorVision</h5>
+            <p style="font-size: 16px">
+              MotorVision is your ultimate destination for stunning HD car
+              wallpapers. Explore a diverse collection featuring sports cars,
+              classic cars, and luxury vehicles.
+            </p>
+          </div>
+
+          <div class="col-lg-4 col-md-6 mb-4">
+            <h5 class="text-uppercase">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="home.html" class="text-white">Home</a></li>
+              <li>
+                <a href="categories.html" class="text-white">Categories</a>
+              </li>
+              <li><a href="favorites.html" class="text-white">Favorites</a></li>
+              <li><a href="profile.html" class="text-white">Profile</a></li>
+              <li>
+                <a href="notifications.html" class="text-white"
+                  >Notifications</a
+                >
+              </li>
+              <li><a href="settings.html" class="text-white">Settings</a></li>
+              <li><a  onclick="logoutUser()" class="text-white">Logout</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-6 mb-4">
+            <h5 class="text-uppercase">Follow Us</h5>
+            <a href="https://www.facebook.com/login" class="text-white me-3 m-3"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="https://x.com/login" class="text-white me-3 m-3"
+              ><i class="fab fa-twitter"></i
+            ></a>
+            <a href="https://www.instagram.com/accounts/login/" class="text-white me-3 m-3"
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="text-center p-3"
+        style="background-color: rgba(255, 255, 255, 0.1); color: white"
+      >
+        © 2024 MotorVision. All Rights Reserved.
+      </div>
+    </footer>
+    <!-- End Footer -->
+  </body>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var swiper = new Swiper('.swiper', {
+        effect: 'coverflow',
+        grabCursor: true,
+        centeredSlides: true,
+        coverflowEffect: {
+          rotate: 0,
+          stretch: 0,
+          depth: 100,
+          modifier: 3,
+          slideShadows: true,
+        },
+        keyboard: {
+          enabled: true,
+        },
+        mousewheel: {
+          thresholdDelta: 70,
+        },
+        loop: true,
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+        breakpoints: {
+          640: {
+            slidesPerView: 2,
+          },
+          768: {
+            slidesPerView: 1,
+          },
+          1024: {
+            slidesPerView: 2,
+          },
+          1560: {
+            slidesPerView: 3,
+          },
+        },
+      });
+    });
+  </script>
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+  <!-- Popper.js (Bootstrap dependency) -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script>
+    window.onload = function () {
+      if (!sessionStorage.getItem('isLoggedIn')) {
+        window.location.href = 'login.html';
+      } else {
+        history.replaceState(null, null, window.location.href);
+      }
+    };
+
+    function logoutUser() {
+      sessionStorage.clear();
+      window.location.href = 'login.html';
+    }
+
+    window.onpopstate = function (event) {
+      if (!sessionStorage.getItem('isLoggedIn')) {
+        window.location.href = 'login.html';
+      }
+    };
+  </script>
+</html>
